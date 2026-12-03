@@ -30,6 +30,24 @@ cmp examples/sample.json sample.actual.json
 | `manifest.py:6` | SHA-1 legacy digest | Does this field provide compatibility, collision resistance or authenticity? |
 | `generated/checksums.py:6` | Generated MD5 checksum fixture | Does production consume this output or the generator? |
 
+## Use with a coding agent
+
+Install the single-file **cipher-readiness** skill from the root of the project you want to inspect. Choose the command for your agent. The skill and CLI have independent version tags.
+
+**Codex**
+
+```sh
+curl -fL --create-dirs https://raw.githubusercontent.com/bresca-ai/cipher-inventory/skill-v1.0.0/skills/cipher-readiness/SKILL.md -o .agents/skills/cipher-readiness/SKILL.md
+```
+
+**Claude Code**
+
+```sh
+curl -fL --create-dirs https://raw.githubusercontent.com/bresca-ai/cipher-inventory/skill-v1.0.0/skills/cipher-readiness/SKILL.md -o .claude/skills/cipher-readiness/SKILL.md
+```
+
+Start a fresh session in that project and ask: “Use cipher-readiness to inspect ./src, propose one compatible cryptography patch and test it locally.” For a demo, ask it to use the packaged synthetic report. The resulting review includes file/line evidence, a tested diff when justified, and any missing runtime checks. [Read the skill](skills/cipher-readiness/SKILL.md).
+
 ## Read a report
 
 The four rules recognize the following constructs.
