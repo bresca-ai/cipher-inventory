@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "bresca-cipher-inventory"
+version = "0.1.0"
+description = "Local cryptographic inventory with redacted evidence and verification guidance"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "Bresca"}]
+dependencies = []
+classifiers = ["Operating System :: POSIX", "Programming Language :: Python :: 3"]
+
+[project.optional-dependencies]
+rehearsal = ["cryptography>=42", "PyJWT[crypto]>=2.10,<3"]
+
+[project.urls]
+Homepage = "https://security.bresca.ai/"
+Repository = "https://github.com/bresca-ai/cipher-inventory"
+
+[project.scripts]
+bresca-cipher = "bresca_cipher.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+packages = ["bresca_cipher"]
+
+[tool.setuptools.package-data]
+bresca_cipher = ["demo_data/*.py", "demo_data/*.conf", "demo_data/generated/*.py"]
